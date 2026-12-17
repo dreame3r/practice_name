@@ -21,9 +21,23 @@
     .books { list-style: none; padding: 0; margin: 0; display: grid; gap: .75rem; }
     .books li {
       background: white; border: 1px solid #d5e0dc; border-radius: .75rem;
-      padding: .75rem 1rem; display: flex; gap: .75rem; align-items: baseline;
+      padding: .75rem 1rem; display: flex; gap: .75rem; align-items: center; flex-wrap: wrap;
     }
     .mfn { font-weight: 600; color: #096153; white-space: nowrap; }
+
+    .rating-block { margin-left: auto; display: flex; align-items: center; gap: .4rem; }
+    .rating-value { font-size: .9rem; color: #173a35; min-width: 2rem; text-align: right; }
+
+    .rate-form {
+      padding: 0; background: none; border: none; border-radius: 0;
+      display: flex; gap: 0; margin-top: 0;
+    }
+    .star-btn {
+      background: transparent; border: none; color: #d5e0dc;
+      font-size: 1.3rem; cursor: pointer; padding: 0 .05rem; line-height: 1;
+    }
+    .star-btn.filled { color: #f5a623; }
+    .star-btn:hover { color: #f5a623; }
   </style>
 </head>
 <body>
@@ -64,6 +78,25 @@
           <li>
             <span class="mfn">MFN {{ book.mfn }}</span>
             <span>{{ book.title }}</span>
+
+            <div class="rating-block">
+              {% set filled = ((book.rating + 0.5)|int) if book.rating is not none else 0 %}
+              <form method="post" action="/rate" class="rate-form">
+                <input type="hidden" name="mfn" value="{{ book.mfn }}">
+                <input type="hidden" name="q" value="{{ word }}">
+                <input type="hidden" name="sort" value="{{ sort }}">
+                {% for i in range(1, 6) %}
+                  <button name="value" value="{{ i }}"
+                          class="star-btn {% if i <= filled %}filled{% endif %}"
+                          title="Оценить на {{ i }}">★</button>
+                {% endfor %}
+              </form>
+              {% if book.rating is not none %}
+                <span class="rating-value">{{ "%.1f"|format(book.rating) }}</span>
+              {% else %}
+                <span class="rating-value">—</span>
+              {% endif %}
+            </div>
           </li>
         {% endfor %}
       </ol>
