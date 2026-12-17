@@ -46,7 +46,7 @@ def index():
             surname = record.fm(700, "a") or ""
             name = record.fm(700, "g") or ""
             author = (surname + " " + name).strip() or record.fm(200, "f") or ""
-            rating = get_rating(record, record.mfn)
+            rating = get_rating(record.mfn)
 
             book["mfn"] = record.mfn 
             book["title"] = title

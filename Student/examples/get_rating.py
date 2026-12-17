@@ -1,18 +1,7 @@
 from flask import session
 
 
-def get_rating(record, mfn):
-    values = []
-
-    raw = record.fm(913, "a") or record.fm(913)
-    if raw:
-        if isinstance(raw, str):
-            raw = [raw]
-        for v in raw:
-            try:
-                values.append(float(str(v).replace(",", ".")))
-            except ValueError:
-                pass
+def get_rating(mfn):
 
     user_vals = session.get("ratings", {}).get(str(mfn), [])
     if isinstance(user_vals, (int, float, str)):
@@ -20,12 +9,6 @@ def get_rating(record, mfn):
     elif not isinstance(user_vals, list):
         user_vals = []
 
-    for uv in user_vals:
-        try:
-            values.append(float(uv))
-        except ValueError:
-            pass
-
-    if not values:
+    if not user_vals:
         return None
-    return round(sum(values) / len(values), 1)
+    return round(sum(user_vals) / len(user_vals), 1)
