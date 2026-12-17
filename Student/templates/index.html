@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Поиск по каталогу IBIS</title>
+  <style>
+    body { font: 1rem/1.5 system-ui, sans-serif; color: #173a35; background: #f4f8f6; }
+    main { max-width: 46rem; margin: 8vh auto; padding: 1.5rem; }
+    form { background: white; padding: 1.25rem; border: 1px solid #d5e0dc; border-radius: 1rem; }
+    div { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: .5rem; }
+    input, button { font: inherit; padding: .75rem 1rem; border-radius: .5rem; }
+    input { flex: 1; min-width: 0; border: 1px solid #809a92; }
+    button { color: white; background: #096153; border: 1px solid #096153; cursor: pointer; }
+
+    .sort-btn { background: transparent; color: #096153; }
+    .sort-btn.active { background: #096153; color: white; }
+    .sort-options { display: none; align-items: center; gap: .6rem; }
+
+    .count { font-weight: 600; margin: 1.5rem 0 .5rem; }
+    .books { list-style: none; padding: 0; margin: 0; display: grid; gap: .75rem; }
+    .books li {
+      background: white; border: 1px solid #d5e0dc; border-radius: .75rem;
+      padding: .75rem 1rem; display: flex; gap: .75rem; align-items: baseline;
+    }
+    .mfn { font-weight: 600; color: #096153; white-space: nowrap; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Каталог IBIS</h1>
+
+    <form method="get" action="/">
+      <label for="q">Ключевое слово или его начало</label>
+      <div>
+        <input id="q" name="q" value="{{ word }}" placeholder="Например, компьютер">
+        <button type="submit">Найти</button>
+      </div>
+
+      {% if count %}
+      <div>
+        <button type="button"
+          onclick="const s=this.nextElementSibling; s.style.display=s.style.display==='flex'?'none':'flex'">
+          Фильтр
+        </button>
+        <span class="sort-options"{% if sort %} style="display:flex"{% endif %}>
+          <button name="sort" value="author" class="sort-btn {% if sort == 'author' %}active{% endif %}">По автору</button>
+          <button name="sort" value="year" class="sort-btn {% if sort == 'year' %}active{% endif %}">По году</button>
+          <button name="sort" value="title" class="sort-btn {% if sort == 'title' %}active{% endif %}">По заглавию</button>
+        </span>
+      </div>
+      {% endif %}
+    </form>
+
+    {% if message %}<p role="status">{{ message }}</p>{% endif %}
+
+    {% if count %}
+      <p class="count">Найдено совпадений: {{ count }}</p>
+    {% endif %}
+
+    {% if books %}
+      <ol class="books">
+        {% for book in books %}
+          <li>
+            <span class="mfn">MFN {{ book.mfn }}</span>
+            <span>{{ book.title }}</span>
+          </li>
+        {% endfor %}
+      </ol>
+    {% endif %}
+  </main>
+</body>
+</html>
