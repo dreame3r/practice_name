@@ -105,6 +105,5 @@ def book_one(mfn: int):
         return "", 200
     return render_template("podborka.html", one_book=one_book, book_list=book_list)
 
-
 if __name__ == "__main__":
     app.run(host="127.0.0.1", port=5000)
