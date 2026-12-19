@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ one_book.title }}</title>
+  <style>
+    body { font: 1rem/1.5 system-ui, sans-serif; color: #173a35; background: #f4f8f6; }
+    main { max-width: 46rem; margin: 8vh auto; padding: 1.5rem; }
+    .card {
+      background: white; border: 1px solid #d5e0dc; border-radius: .75rem;
+      padding: 1rem 1.25rem; margin-bottom: 1.5rem;
+    }
+    .card h1 { font-size: 1.3rem; margin: 0 0 .25rem; }
+    .authors { color: #4a625c; font-size: .9rem; margin: .2rem 0 0; }
+    .count { font-weight: 600; margin: 1.5rem 0 .5rem; }
+    .books { list-style: none; padding: 0; margin: 0; display: grid; gap: .75rem; }
+    .books li {
+      background: white; border: 1px solid #d5e0dc; border-radius: .75rem;
+      padding: .75rem 1rem;
+    }
+    .books a { color: #096153; font-weight: 600; text-decoration: none; }
+    .books a:hover { text-decoration: underline; }
+    .back { display: inline-block; margin-bottom: 1rem; color: #096153; }
+  </style>
+</head>
+<body>
+  <main>
+    <a class="back" href="/">← К поиску</a>
+
+    <div class="card">
+      <h1>{{ one_book.title }}</h1>
+      {% if one_book.authors %}
+        <p class="authors">{{ one_book.authors | join(", ") }}</p>
+      {% endif %}
+    </div>
+
+    <p class="count">Другие книги этого автора</p>
+
+    {% if books %}
+      <ul class="books">
+        {% for b in books %}
+          <li>
+            <a href="/book_one/{{ b.mfn }}">{{ b.title }}</a>
+            {% if b.authors %}
+              <p class="authors">{{ b.authors | join(", ") }}</p>
+            {% endif %}
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p>Других книг этого автора не найдено.</p>
+    {% endif %}
+  </main>
+</body>
+</html>
