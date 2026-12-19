@@ -4,6 +4,7 @@ from pathlib import Path
 from examples.search import search_book
 from examples.read_record import read_db
 from examples.get_rating import get_rating
+from podborka import get_book_page_data
 
 from flask import Flask, render_template, request, session, redirect, url_for
 
@@ -20,7 +21,7 @@ def index():
     books = []
     ten_books = []
     count = 0
-    
+
     if "q" in request.args:
 
         if not word:
@@ -65,6 +66,8 @@ def index():
 
         ten_books = books[:10]
 
+
+
     return render_template("index.html", word=word, books=ten_books, count=count, sort=sort)
 
 @app.post("/rate")
@@ -94,6 +97,14 @@ def rate():
     if sort:
         params["sort"] = sort
     return redirect(url_for("index", **params))
+
+@app.get("/book_one/<int:mfn>")
+def book_one(mfn: int):
+    one_book, book_list = get_book_page_data(mfn)
+    if one_book is None:
+        return "", 200
+    return render_template("podborka.html", one_book=one_book, book_list=book_list)
+
 
 if __name__ == "__main__":
     app.run(host="127.0.0.1", port=5000)

@@ -77,7 +77,8 @@
         {% for book in books %}
           <li>
             <span class="mfn">MFN {{ book.mfn }}</span>
-            <span>{{ book.title }}</span>
+            <span><a href="/book_one/{{ book.mfn }}">{{ book.title }}</a></span>
+
 
             <div class="rating-block">
               {% set filled = ((book.rating + 0.5)|int) if book.rating is not none else 0 %}
